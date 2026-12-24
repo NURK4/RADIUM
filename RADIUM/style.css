@@ -51,6 +51,17 @@ figure.sign {
   box-sizing: border-box;
 }
 
+/* Видео на главной (вместо старого 20-МБ wilson.gif) */
+.content-video {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  margin: 18px auto 0;
+  border: 1px solid #222;
+  background: #000;
+}
+
 /* YouTube-вставки (dop.html): вместо фиксированных 550px — резиновая 16:9 */
 iframe[src*="youtube"] {
   display: block;
