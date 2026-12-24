@@ -1,34 +1,65 @@
-<html> 
+<!DOCTYPE html>
+<html lang="ru">
 <head>
- <title>Home&nbsp|&nbspRadium</title>
- <meta charset="utf-8">
- <link href="images/rad.png">
- <style>
- #polosa {
-    height: 100%;
-    width: 100%;
-    overflow: hidden;
-}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Radium</title>
+  <link rel="icon" type="image/png" href="images/rad.png">
+  <style>
+    * { box-sizing: border-box; }
 
- #polosa1 {
-    height: 100%;
-    width: 100%;
-    overflow: auto;
-    padding-right: 20px;
-}
- </style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 3vh, 26px);
+      padding: 20px 16px;
+      background: #000;
+      color: #00ff00;
+      font-family: Arial, Helvetica, sans-serif;
+      text-align: center;
+    }
+
+    .splash-link {
+      display: block;
+      line-height: 0;
+    }
+
+    .splash-link img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: min(800px, 100%);
+      max-height: 70vh;
+    }
+
+    .tagline {
+      margin: 0;
+      font-size: clamp(14px, 2.6vw, 20px);
+      font-weight: bold;
+      color: #00ff00;
+    }
+
+    .footer {
+      margin: 0;
+      font-size: 12px;
+      color: AntiqueWhite;
+    }
+
+    .footer b {
+      color: #00ff00;
+    }
+  </style>
 </head>
-<div id="polosa">
-    <div id="polosa1">
-<body bgcolor=Black>
-<center>
- <a href="pages/index.htm"><img src="images/Radiums.jpeg" align="middle" width="800" height="550" border="0" alt='У тебя Lolifox? Или Chrome от Google?' title="Радий">
- <font size="3" color="Lime" face="Arial"></a>
- <p style="text-align: center;">Как-то подозрительно светится... Почему? </font>
-	<br><mark></mark>
- <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><font style="font-size: 12px;" color="AntiqueWhite">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<font color="Lime"><big><b>2021<i> | Radium</b></big></font>
-</center>
- </div>
-</div>
+<body>
+  <a class="splash-link" href="pages/index.htm" title="Радий">
+    <img src="images/Radiums.jpeg" width="800" height="550" alt="Светящийся радий">
+  </a>
+  <p class="tagline">Как-то подозрительно светится... Почему?</p>
+  <p class="footer"><b>2021 | Radium</b></p>
 </body>
 </html>

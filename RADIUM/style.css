@@ -1,0 +1,102 @@
+/* Общие адаптивные стили для страниц справочника RADIUM */
+html {
+  background: #000;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0 auto;
+  padding: 16px 20px 28px;
+  max-width: 1000px;
+  background: #000;
+  color: #fff;
+}
+
+tt {
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 1rem + 1.4vw, 1.9rem);
+  line-height: 1.2;
+  margin: 0.2em 0 0.7em;
+}
+
+p {
+  margin: 0.9em 0;
+}
+
+ul, ol {
+  padding-left: 1.4em;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+iframe {
+  max-width: 100%;
+}
+
+a {
+  color: #ff6b6b;
+}
+
+figure.sign {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* YouTube-вставки (dop.html): вместо фиксированных 550px — резиновая 16:9 */
+iframe[src*="youtube"] {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0 0 10px;
+  border: 0;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 10px 12px 20px;
+  }
+
+  tt {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  figure.sign,
+  .leftimg,
+  .rightimg {
+    float: none !important;
+    display: block;
+    margin: 0 auto 14px !important;
+    max-width: 100%;
+  }
+
+  figure.sign {
+    width: fit-content;
+  }
+
+  figure.sign p {
+    margin: 0;
+    text-align: center;
+  }
+
+  figure.sign img {
+    max-height: 60vh;
+    width: auto;
+  }
+
+  img.leftimg,
+  img.rightimg {
+    height: auto;
+  }
+}
