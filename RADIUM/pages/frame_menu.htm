@@ -1,148 +1,173 @@
 <!DOCTYPE html>
-	<head>
-		<title>Radium</title>
-		<link rel="icon" type="image/png" href="../images/rad.png" />
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radium — меню</title>
+  <link rel="icon" type="image/png" href="../images/rad.png">
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      background: #000;
+      color: #800000;
+    }
+
+    a { color: #000; }
+    a:hover { color: #DD0000; }
+    a:focus-visible { outline: 2px solid #EEAA88; outline-offset: -2px; }
+
+    .category {
+      font-family: sans-serif;
+      font-size: small;
+      margin-bottom: 8px;
+      background: #000;
+    }
+
+    .header {
+      background: #000;
+      color: #800000;
+      padding: 0 3px;
+      font-weight: bold;
+    }
+
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-left: 1px solid #800;
+      border-right: 1px solid #800;
+      border-bottom: 1px solid #000;
+    }
+
+    .list li {
+      margin: 0;
+      padding: 0;
+    }
+
+    .list li a {
+      display: block;
+      text-decoration: none;
+      color: #FF0000;
+      padding: 0 3px;
+    }
+
+    .list li a:hover,
+    .list li a.active {
+      background: #EEAA88;
+    }
+
+    .logo {
+      clear: both;
+      text-align: center;
+      width: 100%;
+    }
+
+    .logo a {
+      color: #FF0000;
+      font-size: 1.9em;
+      font-weight: 900;
+    }
+
+    .sublogo {
+      clear: both;
+      text-align: center;
+      width: 100%;
+      padding: 2px 0 12px;
+    }
+
+    .sublogo a {
+      color: #FF0000;
+      font-size: 1em;
+    }
+  </style>
 </head>
- <!--надо понимать, что без встроенного css никуда, уж я пробовал... -->
-<style>
-.list {
-        border-left: 1px solid #800;
-        border-right: 1px solid #800;
-        border-bottom: 1px solid #000;
-}
-.list div a {
-	display: block;
-	text-decoration: none;
-	color: #FF0000;
-	padding: 0px 3px 0px 3px;
-}
-.list div a:hover {
-	background: #EEAA88;
-}
-.logo {
-        clear:both;
-        text-align:center;
-        font-size:2em;
-        color: #00ff00;
-        width:100%;
-}
-.logo a, .sublogo a {
-        clear:both;
-        text-align:center;
-        font-size:1.0em;
-        color:#FF0000;
-        width:100%;
-}
-.sublogo {
-        clear:both;
-        text-align:center;
-        font-size:1em;
-        color:#800;
-        width:100%;
-	padding: 2px 0px 12px 0px;
-}
-.category {
-	font-family: sans-serif;
-	font-size: small;
-	margin-bottom: 8px;
-	background: #000;
-}
-.header {
-        background: #000;
-	color: #800000;
-	padding: 0px 3px 0px 3px;
-	font-weight: bold;
-}
-/* это штука, как бальзам на душу, 6 часов подряд расписывать К КАЖДОМУ элементу цвета? Изобрёл велосипед? Молодец. Зачем? 
-Если вручную, то тормозит сам сайт*/
-html, body {
-         background:#000;
-         color:#800000;
-}
-a {
-        color:#000;
-}
-a:hover {
-        color:#DD0000;
-}
-</style>
-<body> 
-	<div class="logo" class="wrapper"><a href="index.htm" target="_top" title="Главная"><font color="#FF0000"><big><b>RADIUM</b></big></font></a><br></div>
-	<div class="sublogo" class="wrapper"><a href="frame_main.htm" target="board" title="а сейчас, 6 утра">Справочник статей</a></div>
-	<table class="category" width="100%" border="0" cellspacing="0" cellpadding="0">
-	</table>
-	<table class="category" width="100%" border="0" cellspacing="0" cellpadding="0">
-	<tbody>
-		<tr>
-			<td bgcolor="#fff" class="header"><font color="#800000">Общее</font></td>
-		</tr>
-		<tr>
-			<td class="list">
-			  <div><a href="2.htm" target="board">Явление радиоактивности</a></div>
-			  <div><a href="1.html" target="board">Радий, первый элемент</a></div>
-			  <div><a href="3.html" target="board">Воздействие на органику</a></div>
-			  <div><a href="5.html" target="board">Заблуждения</a></div>
-			  <div><a href="4.html" target="board">Дозиметры</a></div>
-			  <div><a href="6.html" target="board">Модель атома</a></div>
-			</td>
-		</tr>
-	</tbody>
-	</table>
+<body>
+  <!-- надо понимать, что без встроенного css никуда, уж я пробовал... -->
+  <div class="logo">
+    <a href="index.htm" target="_top" title="Главная">RADIUM</a><br>
+  </div>
+  <div class="sublogo">
+    <a href="frame_main.htm" target="board" title="а сейчас, 6 утра">Справочник статей</a>
+  </div>
 
-<!--ВИДЫ ИЗЛУЧЕНИИ-->
-<table class="category" width="100%" border="0" cellspacing="0" cellpadding="0">
-	<tbody>
-		<tr>
-			<td bgcolor="#fff" class="header"><font color="#800000">Виды излучении</font></td>
-		</tr>
-		<tr>
-			<td class="list">
-			  <div><a href="8.html" target="board">Открытие видов излучении</a></div>
-			  <div><a href="alfa.html" target="board">Альфа-излучение</a></div>
-			  <div><a href="beta.html" target="board">Бета-излучение</a></div>
-			  <div><a href="gamma.html" target="board">Гамма-излучение</a></div>
-		</tr>
-	</tbody>
-	</table>
+  <nav class="category" aria-label="Общее">
+    <div class="header">Общее</div>
+    <ul class="list">
+      <li><a href="2.htm" target="board">Явление радиоактивности</a></li>
+      <li><a href="1.html" target="board">Радий, первый элемент</a></li>
+      <li><a href="3.html" target="board">Воздействие на органику</a></li>
+      <li><a href="5.html" target="board">Заблуждения</a></li>
+      <li><a href="4.html" target="board">Дозиметры</a></li>
+      <li><a href="6.html" target="board">Модель атома</a></li>
+    </ul>
+  </nav>
 
-<!--Защита от радиации, и только-->
-<table class="category" width="100%" border="0" cellspacing="0" cellpadding="0">
-	<tbody>
-		<tr>
-			<td bgcolor="#fff" class="header"><font color="#800000">Защита от радиации</font></td>
-		</tr>
-		<tr>
-			<td class="list">
-			  <div><a href="7.html" target="board">Радиационная безопасность</a></div>
-			  <div><a href="9.html" target="board">Допустимая и неприемлемая доза</a></div>
-			  <div><a href="" target="board"> </a></div>
-			  <div><a href="" target="board"> </a></div>
-			  <div><a href="" target="board"> </a></div>
-			  <div><a href="" target="board"> </a></div>
-			</td>
-		</tr>
-	</tbody>
-	</table>
+  <!-- ВИДЫ ИЗЛУЧЕНИЙ -->
+  <nav class="category" aria-label="Виды излучений">
+    <div class="header">Виды излучений</div>
+    <ul class="list">
+      <li><a href="8.html" target="board">Открытие видов излучений</a></li>
+      <li><a href="alfa.html" target="board">Альфа-излучение</a></li>
+      <li><a href="beta.html" target="board">Бета-излучение</a></li>
+      <li><a href="gamma.html" target="board">Гамма-излучение</a></li>
+    </ul>
+  </nav>
 
-	<!--Видео, книги и т.п -->
-       <table class="category" width="100%" border="0" cellspacing="0" cellpadding="0">
-	<tbody>
-		<tr>
-			<td class="header">Источники</td>
-		</tr>
-		<tr>
-			<td class="list">
-			  <div><a href="https://ru.wikipedia.org/wiki/Ионизирующее_излучение" target="_blank" rel="noopener" align="left">Википедия</a></div>
-			  <div><a href="sized/ultra_zivert.jpeg" align="left" target="board">Таблица радиационного изл.</a></div>
-			  <div><a href="dop.html" target="board" align="left">Доп. материалы </a></div>
-			  <div><a href="" target="_top" align="left"></a></div>
-			  <div><a href="" target="_top" align="left"></a></div>
-			</td>
-		</tr>
-	</tbody>
-	</table>
-	
+  <!-- Защита от радиации, и только -->
+  <nav class="category" aria-label="Защита от радиации">
+    <div class="header">Защита от радиации</div>
+    <ul class="list">
+      <li><a href="7.html" target="board">Радиационная безопасность</a></li>
+      <li><a href="9.html" target="board">Допустимая и неприемлемая доза</a></li>
+    </ul>
+  </nav>
+
+  <!-- Видео, книги и т.п. -->
+  <nav class="category" aria-label="Источники">
+    <div class="header">Источники</div>
+    <ul class="list">
+      <li><a href="https://ru.wikipedia.org/wiki/Ионизирующее_излучение" target="_blank" rel="noopener">Википедия</a></li>
+      <li><a href="sized/ultra_zivert.jpeg" target="board">Таблица радиационного изл.</a></li>
+      <li><a href="dop.html" target="board">Доп. материалы</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    (function () {
+      function currentFile() {
+        try {
+          var path = window.parent.frames.board.location.pathname;
+          return decodeURIComponent(path.split('/').pop() || '');
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function markActive() {
+        var file = currentFile();
+        var links = document.querySelectorAll('.list a[target="board"]');
+        for (var i = 0; i < links.length; i++) {
+          var active = links[i].getAttribute('href') === file;
+          links[i].classList.toggle('active', active);
+          if (active) {
+            links[i].setAttribute('aria-current', 'page');
+          } else {
+            links[i].removeAttribute('aria-current');
+          }
+        }
+      }
+
+      markActive();
+
+      try {
+        var board = window.parent.frames.board;
+        if (board && board.addEventListener) {
+          board.addEventListener('load', markActive);
+        }
+      } catch (e) { /* меню открыто отдельно от оболочки */ }
+    })();
+  </script>
 </body>
 </html>

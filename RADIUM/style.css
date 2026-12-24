@@ -10,10 +10,6 @@ body {
   max-width: 1000px;
   background: #000;
   color: #fff;
-}
-
-tt {
-  display: block;
   font-family: "Courier New", Courier, monospace;
   font-size: 16px;
   line-height: 1.5;
@@ -46,9 +42,53 @@ a {
   color: #ff6b6b;
 }
 
+a:focus-visible {
+  outline: 2px solid #EEAA88;
+  outline-offset: 2px;
+}
+
+/* Вспомогательные классы вместо устаревших <center> и <font> */
+.center {
+  text-align: center;
+}
+
+.notice {
+  color: #ff0000;
+  font-size: 1.15em;
+  font-weight: bold;
+}
+
+/* Картинки в статьях: бывшие inline-стили из каждой страницы */
 figure.sign {
+  float: right;
+  border: 1px solid #333;
+  padding: 7px;
+  margin: 10px 0 5px 5px;
   max-width: 100%;
   box-sizing: border-box;
+}
+
+.leftimg {
+  float: left;
+  margin: 7px 7px 7px 0;
+}
+
+.rightimg {
+  float: right;
+  margin: 7px 0 7px 7px;
+}
+
+/* Секретная ссылка в dop.html (бывший inline-стиль .transparent25) */
+.secret {
+  position: fixed;
+  left: 1%;
+  bottom: 0;
+  z-index: 100500;
+}
+
+.transparent25 {
+  filter: alpha(Opacity=3);
+  opacity: 0.03;
 }
 
 /* Видео на главной (вместо старого 20-МБ wilson.gif) */
@@ -73,14 +113,16 @@ iframe[src*="youtube"] {
   border: 0;
 }
 
+/* Мобильная навигация по статьям (создаётся content.js) — только на телефонах */
+.pager,
+.to-top {
+  display: none;
+}
+
 @media (max-width: 700px) {
   body {
     padding: 10px 12px 20px;
-  }
-
-  tt {
     font-size: 15px;
-    line-height: 1.5;
   }
 
   figure.sign,
@@ -96,18 +138,67 @@ iframe[src*="youtube"] {
     width: fit-content;
   }
 
-  figure.sign p {
-    margin: 0;
-    text-align: center;
-  }
-
   figure.sign img {
     max-height: 60vh;
     width: auto;
+    height: auto;
+  }
+
+  figure.sign figcaption {
+    text-align: center;
   }
 
   img.leftimg,
   img.rightimg {
     height: auto;
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid #500;
+    font-size: 14px;
+  }
+
+  .pager a {
+    color: #f33;
+    text-decoration: none;
+    padding: 6px 8px;
+    border: 1px solid #500;
+    border-radius: 4px;
+    background: #000;
+    white-space: nowrap;
+  }
+
+  .pager a:active {
+    background: #400;
+  }
+
+  .pager .pager-spacer {
+    flex: 0 0 auto;
+    width: 1px;
+  }
+
+  .to-top {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 100;
+    width: 40px;
+    height: 40px;
+    border: 1px solid #600;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.75);
+    color: #f33;
+    font-size: 20px;
+    line-height: 1;
+    text-decoration: none;
   }
 }
