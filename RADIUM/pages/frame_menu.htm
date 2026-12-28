@@ -174,20 +174,30 @@
 
   <script>
     (function () {
+      var links = document.querySelectorAll('.list a[target="board"]');
+      var attachedBoard = null;
+
+      function normalize(value) {
+        try {
+          value = decodeURIComponent(value || '');
+        } catch (e) { /* некорректный URI — сравниваем как есть */ }
+        return (value || '').split('/').pop().split('?')[0].split('#')[0].toLowerCase();
+      }
+
       function currentFile() {
         try {
-          var path = window.parent.frames.board.location.pathname;
-          return decodeURIComponent(path.split('/').pop() || '');
+          return normalize(window.parent.frames.board.location.pathname);
         } catch (e) {
           return '';
         }
       }
 
-      function markActive() {
-        var file = currentFile();
-        var links = document.querySelectorAll('.list a[target="board"]');
+      function setActive(href) {
+        var file = href ? normalize(href) : currentFile();
+        if (!file) return;
         for (var i = 0; i < links.length; i++) {
-          var active = links[i].getAttribute('href') === file;
+          var linkFile = normalize(links[i].getAttribute('href'));
+          var active = linkFile === file;
           links[i].classList.toggle('active', active);
           if (active) {
             links[i].setAttribute('aria-current', 'page');
@@ -197,14 +207,44 @@
         }
       }
 
-      markActive();
-
-      try {
-        var board = window.parent.frames.board;
-        if (board && board.addEventListener) {
-          board.addEventListener('load', markActive);
+      function attachBoard() {
+        if (attachedBoard) return true;
+        try {
+          // Слушаем именно элемент iframe: при навигации у него меняется
+          // внутренний window, и обработчик на старом window теряется.
+          var boardFrame = window.parent.document.querySelector('iframe[name="board"]');
+          if (!boardFrame) return false;
+          attachedBoard = boardFrame;
+          boardFrame.addEventListener('load', function () { setActive(''); });
+          setActive('');
+          return true;
+        } catch (e) {
+          return false;
         }
-      } catch (e) { /* меню открыто отдельно от оболочки */ }
+      }
+
+      function markActive() { setActive(''); }
+
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function () {
+          setActive(this.getAttribute('href'));
+        });
+      }
+
+      // Родительская оболочка может ещё не успеть создать iframe board,
+      // поэтому ждём его появления, а не полагаемся на один вызов при загрузке меню.
+      if (!attachBoard()) {
+        var tries = 0;
+        var timer = setInterval(function () {
+          tries++;
+          if (attachBoard() || tries >= 50) clearInterval(timer);
+        }, 100);
+      }
+
+      window.addEventListener('load', function () {
+        attachBoard();
+        markActive();
+      });
     })();
   </script>
 </body>
