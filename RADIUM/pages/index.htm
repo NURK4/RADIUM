@@ -76,6 +76,38 @@
 
     .zun:hover { color: #f33; }
 
+    .snow-toggle {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      background: #000;
+      border: 1px solid #600;
+      border-radius: 4px;
+      color: #f33;
+      font: inherit;
+      font-size: 13px;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .snow-toggle:hover {
+      color: #fff;
+      border-color: #f33;
+    }
+
+    .snow-toggle[aria-pressed="false"] {
+      color: #777;
+      border-color: #333;
+    }
+
+    .snow-toggle:focus-visible {
+      outline: 2px solid #EEAA88;
+      outline-offset: 2px;
+    }
+
     .burger {
       display: none;
       flex: 0 0 auto;
@@ -132,6 +164,20 @@
       display: none;
     }
 
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 45;
+      display: block;
+      pointer-events: none;
+    }
+
+    #snow[hidden] {
+      display: none;
+    }
+
     @media (max-width: 820px) {
       .burger { display: inline-flex; }
 
@@ -165,6 +211,11 @@
         background: rgba(0, 0, 0, 0.55);
       }
     }
+
+    @media (max-width: 440px) {
+      .snow-toggle { padding: 5px 7px; }
+      .snow-toggle .snow-label { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -175,6 +226,7 @@
       <span class="brand-text">RADIUM</span>
     </a>
     <a class="zun" href="https://youtu.be/SNTltkuRiqw?t=38" target="_blank" rel="noopener">&amp; ZUN</a>
+    <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" aria-label="Выключить снег" title="Выключить снег">❄ <span class="snow-label">Снег</span></button>
   </header>
 
   <div class="layout">
@@ -187,6 +239,7 @@
   </div>
 
   <div class="backdrop" id="backdrop"></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
 
   <script>
     (function () {
@@ -219,6 +272,233 @@
           });
         } catch (err) { /* другой источник — не страшно */ }
       });
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var canvas = document.getElementById('snow');
+      var toggle = document.getElementById('snowToggle');
+      if (!canvas || !toggle || !canvas.getContext) return;
+
+      var ctx = canvas.getContext('2d');
+      var STORAGE_KEY = 'radium-snow';
+      var reduceMotion = false;
+      try {
+        reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (err) { /* старые браузеры */ }
+
+      var enabled = !reduceMotion;
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === 'on') enabled = true;
+        else if (saved === 'off') enabled = false;
+      } catch (err) { /* localStorage недоступен */ }
+
+      var width = 0;
+      var height = 0;
+      var dpr = 1;
+      var flakes = [];
+      var rafId = 0;
+      var lastTime = 0;
+      var time = 0;
+      var mouse = { x: -9999, y: -9999, active: false };
+
+      function rand(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function createFlakes() {
+        var count = Math.round(Math.min(150, Math.max(55, (width * height) / 15000)));
+        flakes = [];
+        for (var i = 0; i < count; i++) {
+          var depth = Math.random();
+          flakes.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: rand(0.8, 2.7) * (0.55 + depth * 0.65),
+            speed: rand(22, 55) * (0.55 + depth * 0.75),
+            drift: rand(4, 18) * (0.5 + depth * 0.7),
+            phase: Math.random() * Math.PI * 2,
+            wobble: rand(0.6, 1.6),
+            alpha: rand(0.45, 0.95),
+            vx: 0,
+            vy: 0
+          });
+        }
+      }
+
+      function resize() {
+        var newW = window.innerWidth || document.documentElement.clientWidth || 1;
+        var newH = window.innerHeight || document.documentElement.clientHeight || 1;
+        var newDpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (newW === width && newH === height && newDpr === dpr) return;
+        width = newW;
+        height = newH;
+        dpr = newDpr;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        createFlakes();
+      }
+
+      function draw(dt) {
+        ctx.clearRect(0, 0, width, height);
+        var radius = Math.min(140, Math.max(85, Math.min(width, height) * 0.15));
+        var radiusSq = radius * radius;
+        var wind = Math.sin(time * 0.35) * 7;
+        var decay = Math.exp(-3.2 * dt);
+
+        for (var i = 0; i < flakes.length; i++) {
+          var p = flakes[i];
+          var baseVx = Math.sin(time * p.wobble + p.phase) * p.drift + wind;
+          var baseVy = p.speed;
+
+          if (mouse.active) {
+            var dx = p.x - mouse.x;
+            var dy = p.y - mouse.y;
+            var distSq = dx * dx + dy * dy;
+            if (distSq < radiusSq && distSq > 0.01) {
+              var dist = Math.sqrt(distSq);
+              var strength = (1 - dist / radius) * 1200 * dt;
+              p.vx += (dx / dist) * strength;
+              p.vy += (dy / dist) * strength;
+              var push = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
+              if (push > 260) {
+                p.vx = p.vx / push * 260;
+                p.vy = p.vy / push * 260;
+              }
+            }
+          }
+
+          p.x += (baseVx + p.vx) * dt;
+          p.y += (baseVy + p.vy) * dt;
+          p.vx *= decay;
+          p.vy *= decay;
+
+          if (p.x < -12) p.x = width + 12;
+          else if (p.x > width + 12) p.x = -12;
+
+          if (p.y > height + 12) {
+            p.y = -12;
+            p.x = Math.random() * width;
+            p.vx = 0;
+            p.vy = 0;
+          } else if (p.y < -50) {
+            p.y = -12;
+            if (p.vy < 0) p.vy = 0;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(255, 255, 255, ' + p.alpha + ')';
+          ctx.fill();
+        }
+      }
+
+      function tick(now) {
+        if (!enabled) {
+          rafId = 0;
+          return;
+        }
+        if (!lastTime) lastTime = now;
+        var dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        time += dt;
+        if (!width || !height) resize();
+        draw(dt);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function setMouse(e, frame) {
+        var x = e.clientX;
+        var y = e.clientY;
+        if (frame) {
+          var rect = frame.getBoundingClientRect();
+          x += rect.left;
+          y += rect.top;
+        }
+        mouse.x = x;
+        mouse.y = y;
+        mouse.active = true;
+      }
+
+      function clearMouse() {
+        mouse.active = false;
+      }
+
+      window.addEventListener('mousemove', function (e) {
+        if (enabled) setMouse(e, null);
+      }, { passive: true });
+      window.addEventListener('mouseout', function (e) {
+        if (!e.relatedTarget) clearMouse();
+      }, { passive: true });
+      window.addEventListener('blur', clearMouse);
+      document.addEventListener('mouseleave', clearMouse);
+
+      function bindFrame(frame) {
+        if (!frame) return;
+        try {
+          var doc = frame.contentDocument;
+          if (!doc) return;
+          doc.addEventListener('mousemove', function (e) {
+            if (enabled) setMouse(e, frame);
+          }, { passive: true });
+          doc.addEventListener('mouseleave', clearMouse);
+        } catch (err) { /* внешний фрейм */ }
+      }
+
+      var frames = [
+        document.querySelector('iframe[name="list"]'),
+        document.querySelector('iframe[name="board"]')
+      ];
+      for (var f = 0; f < frames.length; f++) {
+        if (!frames[f]) continue;
+        bindFrame(frames[f]);
+        frames[f].addEventListener('load', (function (frame) {
+          return function () { bindFrame(frame); };
+        })(frames[f]));
+      }
+
+      function applyState(save) {
+        canvas.hidden = !enabled;
+        toggle.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+        var label = enabled ? 'Выключить снег' : 'Включить снег';
+        toggle.setAttribute('aria-label', label);
+        toggle.title = label;
+
+        if (enabled) {
+          resize();
+          if (!rafId) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(tick);
+          }
+        } else {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          if (width && height) ctx.clearRect(0, 0, width, height);
+          clearMouse();
+        }
+
+        if (save) {
+          try {
+            localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off');
+          } catch (err) { /* localStorage недоступен */ }
+        }
+      }
+
+      toggle.addEventListener('click', function () {
+        enabled = !enabled;
+        applyState(true);
+      });
+
+      window.addEventListener('resize', function () {
+        if (enabled) resize();
+      });
+
+      applyState(false);
     })();
   </script>
 </body>
